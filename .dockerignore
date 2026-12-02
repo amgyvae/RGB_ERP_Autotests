@@ -1,0 +1,13 @@
+front-prod/
+venv/
+.git/
+.github/
+.pytest_cache/
+.vscode/
+__pycache__/
+**/__pycache__/
+*.pyc
+.DS_Store
+logs/
+screens/
+contacts_diagnostics/

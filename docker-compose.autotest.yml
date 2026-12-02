@@ -1,0 +1,31 @@
+services:
+  autotest-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rgb-autotest-runner:latest
+    container_name: autotest-runner
+    restart: unless-stopped
+    shm_size: "2gb"
+    ports:
+      - "8095:8095"
+    env_file:
+      - .env
+    environment:
+      TZ: Asia/Almaty
+      HEADLESS: "1"
+      AUTOTEST_SERVER_PORT: "8095"
+      AUTOTEST_SCHEDULE_ENABLED: "1"
+      AUTOTEST_SCHEDULE_TIME: "06:00"
+    volumes:
+      - ./.env:/app/.env
+      - ./certs:/app/certs
+      - ./logs:/app/logs
+      - ./screens:/app/screens
+      - ./service_account.json:/app/service_account.json:ro
+    networks:
+      - rgb-network
+
+networks:
+  rgb-network:
+    external: true
